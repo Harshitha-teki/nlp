@@ -1,0 +1,21 @@
+# week9b
+import nltk
+from nltk.corpus import reuters
+from nltk import FreqDist
+
+# Download if not available
+nltk.download('reuters')
+
+# Get all words from the corpus
+words = [w.lower() for w in reuters.words() if w.isalpha()]
+
+# Filter only 4-letter words
+four_letter_words = [w for w in words if len(w) == 4]
+
+# Frequency distribution
+fdist = FreqDist(four_letter_words)
+
+# Show top 20 most frequent 4-letter words
+print("Top 20 Four-Letter Words (by frequency):")
+for word, freq in fdist.most_common(20):
+    print(f"{word} : {freq}")

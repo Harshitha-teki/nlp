@@ -1,0 +1,16 @@
+# week10a
+import nltk
+from nltk.corpus import brown
+
+# Download required data (run once)
+nltk.download('brown')
+nltk.download('universal_tagset')
+nltk.download('averaged_perceptron_tagger_eng') # Added to fix the LookupError
+
+# Take a few sentences from the Brown corpus
+sentences = brown.sents(categories='news')[:2]
+
+# PoS tagging for each word in the sentences
+for sent in sentences:
+    tagged = nltk.pos_tag(sent, tagset='universal')
+    print(tagged)

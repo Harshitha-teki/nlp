@@ -1,0 +1,14 @@
+# week1b
+from nltk.tokenize import word_tokenize
+
+text = """Hello there! This is a simple example.
+It shows how to use tokenizers.
+This paragraph has two sentences."""
+
+words = word_tokenize(text)
+
+total_words = len(words)
+distinct_words = len(set(words))
+
+print("Total words:", total_words)
+print("Distinct words:", distinct_words)

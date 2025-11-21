@@ -1,0 +1,27 @@
+# week5b
+from nltk.corpus import wordnet
+
+word = input("Enter a word: ")
+synsets = wordnet.synsets(word)
+
+# Hyponyms (more specific terms)
+if synsets:
+    print("\nHyponyms of", word, ":")
+    for hyponym in synsets[0].hyponyms():
+        print("-", hyponym.lemma_names())
+
+# Hypernyms (broader terms)
+print("\nHypernyms of", word, ":")
+for hypernym in synsets[0].hypernyms():
+    print("-", hypernym.lemma_names())
+
+# Polysemy — number of meanings (synsets)
+print("\nPolysemy (number of meanings):", len(synsets))
+
+# Homonymy — same word, different meanings (based on distinct synsets)
+if len(synsets) > 1:
+    print("\nHomonymy detected! The word has multiple meanings:")
+    for s in synsets:
+        print("-", s.definition())
+else:
+    print("\nNo homonymy detected (word has single meaning).")

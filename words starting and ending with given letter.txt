@@ -1,0 +1,8 @@
+# week3b
+text = "Python programming is powerful and productive"
+prefix = input("Enter starting letters: ").lower()
+
+words = text.split()
+matching = [w for w in words if w.lower().startswith(prefix)]
+
+print("Words beginning with", prefix + ":", matching)

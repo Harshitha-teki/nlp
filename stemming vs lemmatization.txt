@@ -1,0 +1,47 @@
+# week8
+import nltk
+from nltk.stem import WordNetLemmatizer
+from nltk.stem import PorterStemmer, SnowballStemmer
+from nltk.tokenize import word_tokenize
+
+# Download required data (run once)
+nltk.download('punkt')
+nltk.download('wordnet')
+nltk.download('omw-1.4')
+
+# Sample text
+text = "The cars were running faster and the children were happily playing with their toys"
+
+# Tokenize text
+words = word_tokenize(text)
+
+# Initialize lemmatizer and stemmers for comparison
+lemmatizer = WordNetLemmatizer()
+porter = PorterStemmer()
+snowball = SnowballStemmer("english")
+
+# Lemmatization (default POS = noun)
+lemmatized = [lemmatizer.lemmatize(w.lower()) for w in words]
+
+# Stemming for comparison
+porter_stems = [porter.stem(w.lower()) for w in words]
+snowball_stems = [snowball.stem(w.lower()) for w in words]
+
+# Display results
+print("Original Words   :", words)
+print("Lemmatized Words :", lemmatized)
+print("Porter Stemmer   :", porter_stems)
+print("Snowball Stemmer :", snowball_stems)
+
+# Performance chart: fewer unique terms = better normalization
+methods = ["Lemmatizer", "Porter", "Snowball"]
+unique_counts = [
+    len(set(lemmatized)),
+    len(set(porter_stems)),
+    len(set(snowball_stems))
+]
+
+print("\nPerformance Chart (Fewer unique terms = Better generalization):")
+print("---------------------------------------------------------------")
+for m, c in zip(methods, unique_counts):
+    print(f"{m:12} → Unique tokens: {c}")

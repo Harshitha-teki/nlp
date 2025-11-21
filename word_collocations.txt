@@ -1,0 +1,17 @@
+# week3a
+import nltk
+from nltk.text import Text
+from nltk.corpus import reuters
+
+# Download data (run once)
+nltk.download('reuters')
+nltk.download('punkt')
+nltk.download('stopwords')
+
+# Load sample corpus
+words = reuters.words()
+text = Text(words)
+
+# Find and display common word collocations
+print("Word Collocations:")
+text.collocations()

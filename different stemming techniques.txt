@@ -1,0 +1,42 @@
+# week7
+import nltk
+from nltk.stem import PorterStemmer, LancasterStemmer, SnowballStemmer
+from nltk.tokenize import word_tokenize
+
+# Download tokenizer data (run once)
+nltk.download('punkt')
+
+# Sample text
+text = "The runners were running faster than the other running athletes"
+
+# Tokenize the text
+words = word_tokenize(text)
+
+# Initialize stemmers
+porter = PorterStemmer()
+lancaster = LancasterStemmer()
+snowball = SnowballStemmer("english")
+
+# Apply each stemming technique
+porter_stems = [porter.stem(w) for w in words]
+lancaster_stems = [lancaster.stem(w) for w in words]
+snowball_stems = [snowball.stem(w) for w in words]
+
+# Display results
+print("Original Words   :", words)
+print("Porter Stemmer   :", porter_stems)
+print("Lancaster Stemmer:", lancaster_stems)
+print("Snowball Stemmer :", snowball_stems)
+
+# Create a simple performance comparison chart
+methods = ["Porter", "Lancaster", "Snowball"]
+unique_counts = [
+    len(set(porter_stems)),
+    len(set(lancaster_stems)),
+    len(set(snowball_stems))
+]
+
+print("\nPerformance Chart==== (Fewer unique stems = Better generalization):")
+print("--------------------------------------------------------------")
+for m, c in zip(methods, unique_counts):
+    print(f"{m:12} → Unique stems: {c}")

@@ -1,0 +1,24 @@
+# week2a
+import nltk
+from nltk.util import ngrams
+from nltk.tokenize import word_tokenize
+
+text = "I love learning natural language processing"
+
+# Pre-defined tokenization
+words = word_tokenize(text)
+
+# Pre-defined n-grams using nltk
+print("Unigrams:", list(ngrams(words, 1)))
+print("Bigrams:", list(ngrams(words, 2)))
+print("Trigrams:", list(ngrams(words, 3)))
+print("4-grams:", list(ngrams(words, 4)))
+
+# User-defined n-gram function
+def generate_ngrams(tokens, n):
+    return [tuple(tokens[i:i+n]) for i in range(len(tokens)-n+1)]
+
+print("\nUser-defined Unigrams:", generate_ngrams(words, 1))
+print("User-defined Bigrams:", generate_ngrams(words, 2))
+print("User-defined Trigrams:", generate_ngrams(words, 3))
+print("User-defined 4-grams:", generate_ngrams(words, 4))

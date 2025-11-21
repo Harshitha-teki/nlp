@@ -1,0 +1,22 @@
+# week2b
+from nltk import bigrams
+from nltk.tokenize import word_tokenize
+from collections import Counter
+
+text = "I love Python because I love coding and I love learning Python"
+words = word_tokenize(text)
+
+# Generate bigrams
+bigrams_list = list(bigrams(words))
+
+# Count frequencies
+bigram_freq = Counter(bigrams_list)
+word_freq = Counter(words)
+
+# Calculate conditional probability P(w2|w1)
+probabilities = {pair: bigram_freq[pair] / word_freq[pair[0]] for pair in bigram_freq}
+
+# Find highest probability
+highest_pair = max(probabilities, key=probabilities.get)
+print("Highest probability pair:", highest_pair)
+print("Probability:", probabilities[highest_pair])

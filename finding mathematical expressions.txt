@@ -1,0 +1,12 @@
+# week4a
+import re
+
+sentence = "The area of a circle is given by A = 3.14 * r * r and 2 + 2 = 4 is a simple example."
+
+# Regex pattern to find mathematical expressions (numbers, operators, variables)
+pattern = r'[\w\s]*[0-9\w]+\s*[\+\-\*/=]\s*[0-9\w\s\+\-\*/=.]+'
+
+matches = re.findall(pattern, sentence)
+print("Mathematical Expressions Found:")
+for m in matches:
+    print(m.strip())

@@ -1,0 +1,20 @@
+# week5a
+from nltk.corpus import wordnet
+
+# Download WordNet (run once)
+import nltk
+nltk.download('wordnet')
+
+word = input("Enter a word: ")
+
+synonyms = set()
+antonyms = set()
+
+for i in wordnet.synsets(word):
+    for j in i.lemmas():
+        synonyms.add(j.name())
+        if j.antonyms():
+            antonyms.add(j.antonyms()[0].name())
+
+print("\nSynonyms of", word, ":", synonyms)
+print("Antonyms of", word, ":", antonyms)
